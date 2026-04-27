@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: white; text-align: center; padding: 20px; }
+        .card { background: #2d2d2d; border-radius: 15px; padding: 20px; margin: 10px auto; max-width: 500px; border-bottom: 4px solid #e74c3c; }
+        h1 { color: #e74c3c; }
+        button { background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        select, input { padding: 10px; width: 80%; margin: 10px; border-radius: 5px; }
+        #result { margin-top: 20px; padding: 15px; background: #333; border-radius: 10px; display: none; text-align: right; }
+    </style>
+</head>
+<body>
+
+    <h1>💪 DZ-BodyBuilding AI</h1>
+    <p>صمم برنامجك التدريبي في ثانية</p>
+
+    <div class="card">
+        <h3>1. اختر هدفك:</h3>
+        <select id="goal">
+            <option value="tadhkhim">تضخيم عضلي</option>
+            <option value="tanchif">تنشيف وحرق دهون</option>
+        </select>
+
+        <h3>2. مستواك:</h3>
+        <select id="level">
+            <option value="beginner">مبتدئ</option>
+            <option value="pro">متقدم</option>
+        </select>
+
+        <button onclick="generatePlan()">إنشاء البرنامج فوراً</button>
+    </div>
+
+    <div id="result" class="card">
+        <h3 id="planTitle"></h3>
+        <ul id="planList"></ul>
+    </div>
+
+    <script>
+        function generatePlan() {
+            const goal = document.getElementById('goal').value;
+            const level = document.getElementById('level').value;
+            const resultDiv = document.getElementById('result');
+            const list = document.getElementById('planList');
+            
+            resultDiv.style.display = "block";
+            list.innerHTML = ""; // Clear old
+
+            let exercises = [];
+            if(goal === "tadhkhim") {
+                exercises = ["إحماء: 10 دقائق كارديو خفيف", "صدر: Bench Press (4 جولات × 8)", "ظهر: Pull Ups (3 جولات)", "أكتاف: Military Press (3 جولات)"];
+            } else {
+                exercises = ["إحماء: 15 دقيقة جري سريع", "دفع: Push ups (4 جولات للنهاية)", "سكوات: Air Squats (4 جولات × 20)", "كارديو نهائي: 10 دقائق حبل"];
+            }
+
+            document.getElementById('planTitle').innerText = "برنامجك المقترح:";
+            exercises.forEach(ex => {
+                let li = document.createElement('li');
+                li.innerText = ex;
+                list.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
